@@ -1028,6 +1028,45 @@ test("Geldkarten hinterlassen eine Präferenz, keine Fußnote", () => {
   }
 });
 
+test("das letzte Kapitel endet mit einer Entscheidung, nicht mit einer Schwelle", () => {
+  // Vorher war das Spiel vorbei, sobald 25.000 Euro Umsatz standen —
+  // obwohl das Kapitel eine Series A angekuendigt hatte.
+  const fertig = S({ milestoneId: "skalieren", mrr: 26_000, customers: 28, month: 24, lastChoice: 20 });
+  const e = drawEntscheidung(fertig, ENTSCHEIDUNGEN);
+  assert.equal(e?.id, "series-a");
+  assert.equal(e!.wege.length, 3, "unterschreiben, teurer unterschreiben, ablehnen");
+
+  // Unterschreiben beendet die Partie mit der Series A.
+  const sauber = entscheiden(fertig, e!, e!.wege.find((w) => w.id === "sauber")!);
+  assert.equal(sauber.endingId, "seriesa");
+  assert.equal(sauber.runden.length, 1, "die Runde muss beim spaeteren Verkauf zaehlen");
+
+  // Und die teure Variante kostet beim Exit, nicht heute.
+  const teuer = entscheiden(fertig, e!, e!.wege.find((w) => w.id === "teuer")!);
+  assert.ok(teuer.cash > sauber.cash, "mehr Geld auf dem Konto");
+  const preis = 24_000_000;
+  assert.ok(
+    erloes(preis, teuer).gruender < erloes(preis, sauber).gruender,
+    "bei 2x participating muss beim Verkauf weniger ankommen",
+  );
+
+  // Ablehnen endet auch — nur anders.
+  const ohne = entscheiden(fertig, e!, e!.wege.find((w) => w.id === "ohne")!);
+  assert.ok(ohne.endingId && ohne.endingId !== "seriesa");
+  assert.ok(ENDING_BY_ID[ohne.endingId!], `unbekanntes Ende: ${ohne.endingId}`);
+});
+
+test("eine wiederholbare Karte sieht nie erledigt aus", () => {
+  // Der zweite Teil desselben Fehlers: canStart erlaubte sie, die
+  // Zeile im Brett zeigte sie trotzdem abgehakt und deaktiviert.
+  const dauer = Object.values(TACTICS).filter((t) => t.repeatable);
+  assert.ok(dauer.length >= 3, "es braucht Dauerkarten in jedem Fach");
+  for (const t of dauer) {
+    const benutzt = { ...S(), used: [t.id] };
+    assert.ok(canStart(benutzt, t) || blockedReason(benutzt, t) !== "Läuft schon", `${t.id} gilt nach einmal Spielen als erledigt`);
+  }
+});
+
 /* ── Eine ganze Partie ── */
 
 test("man kann die Kette von vorn bis hinten durchspielen", () => {

@@ -783,6 +783,16 @@ export type Weg = {
   alignmentBy?: Record<Stance, number>;
   /** Legt den Kurs fest — und damit, welche Karten künftig liegen. */
   setztKurs?: GameState["kurs"];
+  /**
+   * Beendet die Partie mit diesem Ende.
+   *
+   * Für die letzte Szene: das Term Sheet der Series A ist keine
+   * Maßnahme und kein Angebot, sondern die letzte Entscheidung —
+   * unterschreiben, teurer unterschreiben, oder es allein zu Ende
+   * bringen. Vorher endete das Spiel an dieser Stelle einfach, und
+   * das Kapitel hatte eine Series A versprochen.
+   */
+  endet?: string | ((s: GameState) => string);
 };
 
 export type Entscheidung = {
@@ -845,12 +855,14 @@ export function alignmentOfWeg(w: Weg, stance: Stance): number {
 /** Einen Weg nehmen. Wirkt sofort, und die Frage kommt nicht wieder. */
 export function entscheiden(s: GameState, e: Entscheidung, w: Weg): GameState {
   const nach = applyEffects(s, { ...w.effects, alignment: 0 });
+  const ende = typeof w.endet === "function" ? w.endet(nach) : w.endet;
   return {
     ...nach,
     alignment: clamp(nach.alignment + alignmentOfWeg(w, s.stance)),
     kurs: w.setztKurs ?? nach.kurs,
     entschieden: [...s.entschieden, e.id],
     lastChoice: s.month,
+    endingId: ende ?? nach.endingId,
   };
 }
 

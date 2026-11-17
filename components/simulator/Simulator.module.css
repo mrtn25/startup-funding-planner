@@ -167,6 +167,13 @@
   align-items: center;
   gap: 10px;
   min-width: 0;
+  /* Mit sechs Leuten im Team ist die Leiste länger als der Bildschirm.
+     Vorher war sie unten einfach abgeschnitten. */
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
 }
 /* ── Die große Uhr ──
    Ein Zifferblatt: Ring = wie viel Luft noch da ist, Zeiger = eine
@@ -752,6 +759,19 @@
 }
 .karte {
   cursor: pointer;
+}
+/* Tarek ist ein Porträt. In 16:9 mittig beschnitten fehlt der Kopf. */
+.karteBildMentor {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 250px;
+  background: #e9e6df;
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
+}
+.karteBildMentor img {
+  object-position: 50% 12%;
 }
 .karteBild {
   position: relative;

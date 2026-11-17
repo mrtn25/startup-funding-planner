@@ -231,6 +231,10 @@ export default function Simulator() {
     const m = MILESTONE_BY_ID[state.milestoneId];
     if (!m || !m.gate(state)) return;
     if (!m.next) {
+      /* Am Ende der Kette: erst die letzte Entscheidung, dann das Ende.
+         Vorher war das Spiel an dieser Stelle vorbei, obwohl das
+         Kapitel eine Series A angekündigt hatte. */
+      if (drawEntscheidung(state, ENTSCHEIDUNGEN)) return;
       setState((s) => ({ ...s, endingId: pickEnding(s) }));
       return;
     }
@@ -571,7 +575,9 @@ export default function Simulator() {
       {card && (
         <div className={styles.overlay}>
           <div className={styles.karte} onClick={weiter} role="presentation">
-            {card.image && <Bild src={card.image} alt="" className={styles.karteBild} />}
+            {card.image && (
+              <Bild src={card.image} alt="" className={card.image === "mentor" ? styles.karteBildMentor : styles.karteBild} />
+            )}
             <div className={styles.karteBody}>
               <div
                 className={`${styles.kicker} ${card.kind === "ereignis" ? styles.kickerEvent : ""} ${
@@ -678,7 +684,9 @@ function Board({
               <div className={styles.groupName}>{g.name}</div>
               {g.karten.map((t) => {
                 const laeuft = state.running.find((r) => r.id === t.id);
-                const fertig = state.used.includes(t.id) && !laeuft;
+                /* Wiederholbare Karten sind nie erledigt — sonst stehen sie
+                   abgehakt und deaktiviert da, während Leute frei sind. */
+                const fertig = !t.repeatable && state.used.includes(t.id) && !laeuft;
                 const gesperrt = !laeuft && !fertig && !canStart(state, t);
                 return (
                   <button

@@ -1041,6 +1041,74 @@ export const ERFOLGE: Erfolg[] = [
  */
 export const ENTSCHEIDUNGEN: Entscheidung[] = [
   {
+    id: "series-a",
+    art: "weg",
+    sofort: true,
+    link: { text: "Was die Runde euch kostet — Dilution Planner", href: "/?tool=planner" },
+    kicker: "Die letzte Entscheidung",
+    title: "Das Term Sheet liegt auf dem Tisch",
+    beats: [
+      "Ein Fonds aus Berlin will anführen. Zweieinhalb Jahre nach dem Küchentisch sitzt ihr in einem Raum, in dem über eure Firma gesprochen wird, als wäre sie eine Anlageklasse.",
+      "Zwei Angebote liegen da, und sie unterscheiden sich nicht im Geld, sondern in den zwei Zeilen darunter.",
+    ],
+    begriffe: [
+      {
+        wort: "Liquidationspräferenz",
+        erklaerung:
+          "Was ein Investor beim Verkauf zuerst zurückbekommt, bevor irgendjemand sonst etwas sieht. 1× heißt: sein Einsatz. 2× participating heißt: das Doppelte — und danach trotzdem noch seinen Anteil am Rest.",
+      },
+    ],
+    wege: [
+      {
+        id: "sauber",
+        label: "8 Mio. zu sauberen Bedingungen",
+        hint: "1× non-participating, ein Boardsitz, keine Sonderrechte.",
+        effects: {
+          cash: 8_000_000,
+          equity: -20,
+          investors: 15,
+          burn: 4_000,
+          runde: { wer: "Series-A-Fonds", betrag: 8_000_000, faktor: 1, participating: false },
+        },
+        beats: [
+          "Unterschrieben an einem Dienstag, vier Wochen Prüfung, Geld im Mai.",
+          "Zwanzig Prozent weniger gehören euch, und bei jedem Verkauf ab jetzt nimmt er einmal sein Geld — oder seinen Anteil, je nachdem, was mehr ist. Mehr nicht.",
+        ],
+        endet: "seriesa",
+      },
+      {
+        id: "teuer",
+        label: "12 Mio., aber mit 2× participating",
+        hint: "Mehr Geld, mehr Bewertung — und beim Verkauf zuerst das Doppelte für ihn.",
+        effects: {
+          cash: 12_000_000,
+          equity: -18,
+          investors: 18,
+          burn: 6_000,
+          runde: { wer: "Series-A-Fonds", betrag: 12_000_000, faktor: 2, participating: true },
+        },
+        beats: [
+          "Die höhere Bewertung steht in der Pressemitteilung, die Präferenz steht auf Seite zwei.",
+          "Bei jedem Verkauf unter 24 Mio. gehen zuerst 24 Mio. an ihn. Was das für euch heißt, steht am Ende dieser Partie.",
+        ],
+        endet: "seriesa",
+      },
+      {
+        id: "ohne",
+        label: "Keine Runde — allein zu Ende bringen",
+        hint: "Kein Board, keine Frist, und ab jetzt nur noch, was Kunden zahlen.",
+        effects: { investors: -20, team: 8 },
+        alignmentBy: { bootstrap: 10, venture: -15 },
+        beats: [
+          "Ihr sagt ab. Der Partner bleibt freundlich und fragt, ob ihr in einem Jahr noch mal reden wollt.",
+          "Ab jetzt wächst ihr so schnell, wie eure Kunden es bezahlen. Das ist langsamer und es gehört euch.",
+        ],
+        endet: (s) => (saldo(s) >= 0 && s.equity >= 80 ? "profitabel" : s.equity < 80 ? "finanziert" : "stehen"),
+      },
+    ],
+    when: (s) => s.milestoneId === "skalieren" && s.mrr >= 25_000,
+  },
+  {
     id: "rausgehen",
     art: "weg",
     kicker: "Am Küchentisch",
@@ -1275,6 +1343,9 @@ export const ENTSCHEIDUNGEN: Entscheidung[] = [
   {
     id: "rechtsform",
     art: "struktur",
+    /* Mit der ersten Rechnung, nicht drei Monate später: wer Geld
+       einnimmt, braucht eine Firma, auf die er sie schreiben kann. */
+    sofort: true,
     kicker: "Beim Notar",
     title: "Palettio gibt es offiziell noch nicht",
     beats: [
