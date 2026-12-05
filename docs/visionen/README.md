@@ -13,8 +13,13 @@ des Gebauten oder wird gelöscht.
 
 | Idee | Worum es geht |
 | --- | --- |
+| [Die Lücken im Regal](./luecken.md) | Wo backable nichts hat: Validierung, erste Version, erste Nutzer. Mit Skizzen für drei Werkzeuge und einer Quelle, die in Ready to Raise fehlt. |
+| [Burggräben](./moats.md) | Welche der sieben Mächte eine Firma wirklich hat und welche sie nur behauptet. Die am häufigsten falsch beantwortete Folie in jedem Deck. |
 | [Rennspiel](./rennspiel.md) | Formel-1-Rennen aus der Draufsicht. Vermittelt Wettbewerb, die Spannung zwischen Tempo und Technik, und die Frage nach dem Burggraben. |
 | [Bewertungs-Tool](./bewertungs-tool.md) | Woran man erkennt, ob ein Angebot oder eine Bewertung hoch oder niedrig ist — und warum Frühphasenbewertungen verhandelt und nicht gerechnet werden. |
+
+Wenn nur eines davon gebaut wird: **Validierung**, aus den Gründen am
+Ende von [Die Lücken im Regal](./luecken.md).
 
 ## Angefangen und liegengeblieben
 

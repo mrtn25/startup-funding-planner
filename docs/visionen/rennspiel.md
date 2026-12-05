@@ -59,6 +59,10 @@ Regelwerk?
 
 Ein Vorsprung, der in zwei Rennen eingeholt ist, war keiner.
 
+Die Systematik dazu steht in [Burggräben](./moats.md) — Helmers sieben
+Mächte, NFX zu Netzwerkeffekten, und die Gegenrede zum Datenburggraben.
+Wenn beides gebaut wird, sollte das Spiel dieselbe Einteilung benutzen.
+
 ## Welche Mechanik das tragen könnte
 
 Noch nicht entschieden, aber die Richtung:
